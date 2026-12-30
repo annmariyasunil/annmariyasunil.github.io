@@ -11,6 +11,8 @@ website:
     left:
       - text: Research
         href: research.qmd
+      - text: The idea, hands-on
+        href: explainer.qmd
       # Turn this on once you have two finished posts (see README):
       # - text: Writing
       #   href: writing/index.qmd
@@ -34,7 +36,7 @@ website:
 
 format:
   html:
-    theme: [cosmo, styles.scss]
+    theme: [cosmo, styles.scss, demo.scss]
     css: assets/fonts.css
     toc: false
     smooth-scroll: true

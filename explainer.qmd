@@ -1,0 +1,78 @@
+---
+pagetitle: "The idea, hands-on | Ann Mariya Sunil"
+description: "My research in one small example: two agents, three routes, and one arc to interdict."
+page-layout: custom
+section-divs: false
+include-after-body:
+  text: |
+    <script src="assets/corridor-core.js"></script>
+    <script src="assets/corridor.js"></script>
+---
+
+```{=html}
+<!--
+HOW TO EDIT THIS PAGE
+Each step is one <section class="step" data-step="N"> block. Change the words
+inside <h2> and <p> freely. Keep the data-step numbers, the <button>
+lines and the empty <div id="record"> and <div id="dists"> (the demo fills them).
+The sentences that appear under the map are at the top of assets/corridor.js.
+-->
+<div class="home-wrap explainer">
+
+<header class="ex-head">
+  <h1>My research in one small example</h1>
+  <p>Two agents, three routes, and one arc to interdict. A small example to help you understand the concept.</p>
+</header>
+
+<div class="ex-grid">
+  <div class="ex-panel">
+    <p class="ex-count" id="step-count">Step 1 of 4</p>
+
+    <section class="step" data-step="1">
+      <h2>Each agent takes its own fastest route</h2>
+      <p>Two agents (delivery robots, trucks, data packets) travel from the depot to the hub. Each agent is self-interested: it picks the route that is fastest for itself and does not care about the total. An arc gets slower when both use it, so they split up: 15 minutes on the main crossing, 18 on the detour, 33 in total.</p>
+      <div class="ex-actions"><button type="button" data-action="replay">Replay</button></div>
+    </section>
+
+    <section class="step" data-step="2" hidden>
+      <h2>Which arc should we interdict?</h2>
+      <p>We can interdict one arc. Every agent that uses an interdicted arc pays a penalty of extra minutes. The arc stays open, and the agents see the penalty before they pick their routes. They still act for themselves: each one takes its own fastest route, even when that makes the total worse.</p>
+      <p class="c-objective"><b>Objective:</b> choose the arc so that the agents' total travel time is as large as possible. That arc is the network's weakest point, the one to protect.</p>
+      <p>Tap an arc on the map. Try the main crossing first, then one arc of the detour.</p>
+      <p class="takeaway" hidden><b>Result:</b> interdict a detour arc, for a total of 70 minutes against 60 for the crossing. The obvious target is not the best one here. The damage comes from the agents getting in each other's way, not from the penalty we added.</p>
+    </section>
+
+    <section class="step" data-step="3" hidden>
+      <h2>The uncertain case</h2>
+      <p>So far the penalty was certain. In practice an interdiction can land with the full penalty, a slightly lower one, or none at all. Here is the record of the last 10 interdictions, with the total travel time in each case.</p>
+      <div id="record"></div>
+      <p>Ten tries are too few to know the true chances. So we also look at probability distributions that are close to the record, and for each arc we plan for the distribution that is worst for us.</p>
+      <div id="dists"></div>
+    </section>
+
+    <section class="step" data-step="4" hidden>
+      <h2>Now do it on a real network</h2>
+      <p>A real network has thousands of arcs and many agents, and every choice changes how all of them reroute. With about 2,000 arcs and 10 interdictions there are more than 10<sup>26</sup> choices, so I design algorithms that find the best one and prove it is the best.</p>
+      <div class="ex-actions">
+        <a class="ex-link" href="research.html#interdiction">Read the technical version</a>
+        <a class="ex-link" href="index.html">Back to home</a>
+      </div>
+    </section>
+
+    <div class="ex-nav">
+      <button type="button" data-go="prev">Back</button>
+      <button type="button" data-go="next" class="primary">Next</button>
+    </div>
+  </div>
+
+  <div class="ex-figure">
+    <figure class="corridor" data-mode="guided"></figure>
+    <figure class="closing-figure" hidden>
+      <img src="assets/big-network.svg" alt="A larger network with one depot and one hub. Six agents take different routes and share some arcs.">
+      <figcaption>Still one depot and one hub, but already too many arcs to reason about by hand.</figcaption>
+    </figure>
+  </div>
+</div>
+
+</div>
+```

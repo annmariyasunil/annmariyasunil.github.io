@@ -1,0 +1,167 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+
+/*-- scss:rules --*/
+// Styles for the corridor demo (home page) and the step-by-step page.
+
+$robot1: #12807D;
+$robot2: #4457B8;
+
+figure.corridor, .closing-figure {
+  background: #FBFCFA;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.9rem 0.9rem 0.8rem;
+  margin: 0;
+  font-family: $font-family-sans-serif;
+}
+figure.corridor svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+// the map
+.corridor .lane-edge { stroke: var(--line); stroke-width: 22; stroke-linecap: round; }
+.corridor .lane { stroke: #EEF1EC; stroke-width: 19; stroke-linecap: round; }
+.corridor .lane.hover { stroke: #DCE7E4; }
+.corridor .lane-slow { stroke-width: 19; stroke-linecap: round; pointer-events: none; }
+.corridor .lane-hit { stroke: transparent; stroke-width: 34; stroke-linecap: round; outline: none; }
+.corridor.is-interactive .lane-hit { cursor: pointer; }
+.corridor .lane-hit:focus-visible { stroke: rgba(18, 128, 125, 0.28); }
+.corridor .route { stroke-width: 4.5; stroke-linecap: round; pointer-events: none; }
+.corridor .junction { fill: #FBFCFA; stroke: var(--ink); stroke-width: 1.5; }
+.corridor .terminal { fill: var(--ink); }
+.corridor text { font-family: $font-family-sans-serif; text-anchor: middle; pointer-events: none; }
+.corridor .node-label { font-size: 13px; font-weight: 650; fill: var(--ink); }
+.corridor .route-name { font-size: 14px; font-weight: 650; fill: var(--ink); }
+.corridor .route-sub { font-size: 12px; fill: var(--muted); }
+.corridor .robot circle { stroke: #fff; stroke-width: 2; }
+.corridor .robot-num { font-size: 11px; font-weight: 700; fill: #fff; dominant-baseline: middle; }
+.corridor .badge rect { fill: var(--cut); }
+.corridor .badge text { fill: #fff; font-size: 11.5px; font-weight: 650; }
+
+// numbers under the map
+.c-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 1.1rem;
+  border-top: 1px solid var(--line);
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.2rem 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.c-readout .chip i { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; margin-right: 0.3rem; }
+.c-readout b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.c-readout .c-total { margin-left: auto; color: var(--ink); }
+.c-readout .c-total b { font-size: 1.35rem; font-weight: 750; letter-spacing: -0.02em; }
+
+.c-outcomes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.55rem 0.2rem 0; font-size: 0.88rem; }
+.c-outcomes[hidden], .c-bar[hidden] { display: none; }
+.c-msg { font-size: 0.95rem; font-weight: 500; line-height: 1.4; color: var(--ink); min-height: 4.2em; margin: 0.6rem 0.2rem 0; }
+.c-bar { padding: 0.2rem 0.2rem 0; }
+.c-caption { font-size: 0.9rem; color: var(--muted); line-height: 1.45; margin: 0.7rem 0.3rem 0; }
+
+.c-outcomes button, .c-bar button, .ex-actions button, .ex-nav button, .ex-link {
+  font-family: $font-family-sans-serif;
+  font-size: 0.9rem;
+  font-weight: 550;
+  padding: 0.4rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.c-outcomes button { padding: 0.2rem 0.75rem; font-variant-numeric: tabular-nums; }
+.c-outcomes button.on { background: var(--ink); color: var(--paper); }
+.c-bar button { border-color: var(--line); font-size: 0.85rem; padding: 0.25rem 0.8rem; }
+.c-bar button:hover { border-color: var(--ink); }
+.ex-actions button:hover, .ex-link:hover { background: var(--flow); border-color: var(--flow); color: #fff; }
+
+// ---------------------------------------------------------- explainer --
+
+.explainer { padding-top: 2.5rem; padding-bottom: 3rem; }
+.ex-head h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); font-weight: 750; letter-spacing: -0.04em; line-height: 1; margin: 0 0 0.8rem; }
+.ex-head p { font-size: 1.12rem; max-width: 38rem; color: var(--ink); margin-bottom: 2rem; }
+
+.ex-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem; align-items: start; }
+.ex-count { font-family: $font-family-sans-serif; font-size: 0.88rem; color: var(--flow); font-weight: 600; margin-bottom: 0.4rem; }
+.step h2 { margin-top: 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+.step p { font-size: 1.05rem; }
+.step .takeaway { border-left: 3px solid var(--flow); padding-left: 0.9rem; font-weight: 500; }
+.step .takeaway[hidden] { display: none; }
+.ex-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 0.4rem; }
+
+details.fine { margin-top: 1rem; font-family: $font-family-sans-serif; }
+details.fine summary { font-size: 0.88rem; font-weight: 600; color: var(--muted); cursor: pointer; }
+details.fine p { font-size: 0.88rem; line-height: 1.5; color: var(--muted); margin: 0.5rem 0 0; }
+
+.ex-nav { display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 1.6rem; padding-top: 1.1rem; }
+.ex-nav button.primary { background: var(--ink); color: var(--paper); padding-left: 1.6rem; padding-right: 1.6rem; }
+.ex-nav button.primary:hover { background: var(--flow); border-color: var(--flow); }
+.ex-nav button:disabled { opacity: 0.35; cursor: default; }
+.ex-nav button[hidden] { display: none; }
+
+.ex-figure { position: sticky; top: 5rem; }
+.closing-figure[hidden], figure.corridor[hidden] { display: none; }
+.closing-figure img { display: block; width: 100%; height: auto; }
+.closing-figure figcaption { font-size: 0.9rem; color: var(--muted); margin: 0.6rem 0.2rem 0; }
+
+// the record of the last 10 tries
+table.record { width: 100%; border-collapse: collapse; font-family: $font-family-sans-serif; font-size: 0.86rem; margin: 0.4rem 0 0.2rem; }
+table.record th, table.record td { padding: 0.4rem 0.4rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+table.record thead th { font-weight: 600; color: var(--muted); font-size: 0.8rem; line-height: 1.25; vertical-align: bottom; }
+table.record tbody th { font-weight: 500; }
+table.record tbody th small { display: block; font-size: 0.76rem; color: var(--muted); font-weight: 400; }
+table.record td:nth-child(n+3), table.record thead th:nth-child(n+3), table.record tr.avg td { text-align: right; font-variant-numeric: tabular-nums; }
+table.record .dots { white-space: nowrap; color: var(--muted); }
+table.record .dots i { display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%; margin-right: 2px; background: var(--cut); }
+table.record .dots i.weak { background: #E2A3AA; }
+table.record .dots i.fail { background: transparent; border: 1.5px solid var(--muted); }
+table.record .dots span { margin-left: 0.35rem; font-size: 0.78rem; }
+table.record td button {
+  font: inherit; font-weight: 650; min-width: 2.6rem; padding: 0.15rem 0.5rem; border-radius: 6px;
+  border: 1.5px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
+}
+table.record td button:hover { border-color: var(--ink); }
+table.record td button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+table.record tr.avg th, table.record tr.avg td { border-bottom: none; font-weight: 700; padding-right: 0.95rem; }
+table.record tr.avg th { padding-right: 0.4rem; }
+.record-note { font-family: $font-family-sans-serif; font-size: 0.8rem !important; color: var(--muted); margin: 0.2rem 0 1rem; }
+
+// the distributions close to the record
+table.dists tbody th { white-space: nowrap; }
+table.dists tbody th small { font-variant-numeric: tabular-nums; }
+table.dists td, table.dists thead th:nth-child(n+2) { text-align: right; font-variant-numeric: tabular-nums; }
+table.dists td.win { font-weight: 700; color: var(--flow); }
+table.dists td.pick { font-size: 0.8rem; color: var(--muted); white-space: nowrap; }
+table.dists tr.avg td.pick { color: var(--ink); font-weight: 700; }
+table.dists tr.avg th, table.dists tr.avg td { border-top: 2px solid var(--ink); padding-right: 0.4rem; }
+.dist-verdict { font-family: $font-family-sans-serif; font-size: 0.95rem !important; font-weight: 550; line-height: 1.45; border-left: 3px solid var(--flow); padding-left: 0.9rem; margin: 0.2rem 0 0; }
+
+// link from a Research section to the hands-on example
+a.btn-example { display: inline-block; font-family: $font-family-sans-serif; font-size: 0.92rem; font-weight: 550; padding: 0.4rem 1rem; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); text-decoration: none; margin-bottom: 1rem; }
+a.btn-example:hover { background: var(--flow); border-color: var(--flow); color: #fff; }
+
+// the objective, stated before the visitor acts
+.c-objective { font-family: $font-family-sans-serif; font-size: 0.95rem !important; line-height: 1.45; background: #E6F0EE; border-radius: 10px; padding: 0.65rem 0.9rem; margin: 0 0 0.7rem; color: var(--ink); }
+.step .c-objective { margin: 0 0 1rem; }
+
+@media (max-width: 900px) {
+  .ex-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+  .ex-figure { position: static; order: -1; }
+  .ex-head p { margin-bottom: 1.2rem; }
+  .c-msg { min-height: 0; }
+  table.record .dots i { display: none; }
+  table.dists tbody th { white-space: normal; }
+  table.record .dots span { margin-left: 0; }
+  table.record th, table.record td { padding-left: 0.25rem; padding-right: 0.25rem; }
+  // the map is drawn smaller on a phone, so its labels get larger type
+  .corridor .route-name { font-size: 17px; }
+  .corridor .route-sub { font-size: 14.5px; }
+  .corridor .node-label { font-size: 15px; }
+  .corridor .badge text { font-size: 13.5px; }
+  .corridor .robot-num { font-size: 12px; }
+
+}
