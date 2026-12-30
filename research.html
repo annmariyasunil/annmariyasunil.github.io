@@ -47,7 +47,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-cb5331a4b22bfb158ec25ac866d5215c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-ee4d7d4d77183f549d8973c8895ea9a4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -131,6 +131,10 @@ window.Quarto = {
 <span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./explainer.html"> 
+<span class="menu-text">The idea, hands-on</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./teaching.html"> 
 <span class="menu-text">Teaching</span></a>
   </li>  
@@ -192,101 +196,112 @@ window.Quarto = {
 
 <p>I work on optimization problems where someone else moves after you: an attacker, a market, or nature. Most of my work is about computing those decisions exactly, not just approximately.</p>
 <section id="interdiction" class="level2">
-<h2 class="anchored" data-anchor-id="interdiction">Interdicting selfish routing under congestion and uncertainty</h2>
+<h2 class="anchored" data-anchor-id="interdiction">Network interdiction with self-interested agents</h2>
 <div class="project">
 <div class="project-meta">
-<p>Main PhD project with Manish Bansal. Manuscript in preparation.</p>
+<p>Joint work with Dr.&nbsp;Manish Bansal (Virginia Tech). Working paper, in preparation.</p>
 </div>
 <div class="one-liner">
-<p>If an adversary can slow down a few links in a network, and the people using it re-route selfishly, which links should they hit? And how do you protect against it when you don’t know the demand?</p>
+<p>Agents (delivery robots, vehicles, software agents) share a network, and each one takes the route that is best for itself. An arc that many of them use gets slow for all of them. I ask which few arcs an adversary would interdict to cost the agents the most in total, which tells the operator which arcs to protect.</p>
 </div>
-<p>Think of a road network, a data network, or a fleet of AI agents sharing infrastructure. An <strong>interdictor</strong> with a budget penalizes some links. The <strong>users</strong> then route selfishly in a congestion game until no one can improve alone. Because a congestion game can have several equilibria, I take the <strong>pessimistic</strong> view: when ties occur, the equilibrium is the one least favorable to the interdictor. That makes this a three-level max–min–min problem, and since the users’ problem is an integer program, the usual duality or KKT reformulations don’t apply.</p>
-<p><strong>What I built:</strong></p>
+<p><a href="./explainer.html" class="btn-example">Try the small example</a></p>
+<p><strong>What I did:</strong></p>
 <ul>
-<li>Two exact algorithms, with proofs that the bounds are valid and that they terminate: a <strong>column-and-constraint generation</strong> method that represents generated equilibria with indicator constraints, and a <strong>cutting-plane</strong> method with congestion-lifted optimality cuts, integer L-shaped cuts, and neighborhood cuts.</li>
-<li>A <strong>distributionally robust</strong> version over a Wasserstein ambiguity set, with both algorithms extended scenario by scenario and an LP separation step.</li>
-<li>A Python/Gurobi implementation tested in about 6,000 solver runs on a Slurm cluster.</li>
+<li>I model the agents as players in a game. Each one reacts to the interdiction and to the others, so the damage comes from the crowding they cause each other and not only from the interdiction itself.</li>
+<li>When the agents can settle in more than one way, I count the outcome that is worst for the adversary, so the answer is a value the adversary can count on.</li>
+<li>I add uncertainty about the interdiction itself: whether each one succeeds and how large its penalty is. The adversary only has a sample of past outcomes and plans against the worst probabilities that are still close to that sample (distributionally robust optimization with a Wasserstein set).</li>
+<li>I developed three exact solution methods: a single-level reformulation, a column-and-constraint generation algorithm and a cutting-plane algorithm.</li>
+<li>I tested them on public benchmark networks with up to 100 nodes and about 2,000 arcs.</li>
 </ul>
-<div class="result-row">
-<div>
-<strong>288 / 360</strong>instances solved to proven optimality within an hour by C&amp;CG
-</div>
-<div>
-<strong>325 / 360</strong>instances where C&amp;CG found the best known attack
-</div>
-<div>
-<strong>0.1%</strong>gap between decisions from 10 vs.&nbsp;1,000 scenarios, out of sample
-</div>
-</div>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon no-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Show the formulation (sketch)
+<span class="screen-reader-only">Note</span>The small example in technical terms
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Interdiction <span class="math inline">\(x \in X\)</span> (budgeted), user strategies <span class="math inline">\(y \in Y\)</span>, arc loads <span class="math inline">\(\ell_a(y)\)</span>, arc cost <span class="math inline">\(c_a(\ell, x_a)\)</span> increasing in load and in interdiction:</p>
-<p><span class="math display">\[
-\max_{x \in X}\; \min_{y \in \mathcal{E}(x)} \; \sum_{a} \ell_a(y)\, c_a\big(\ell_a(y), x_a\big),
-\qquad
-\mathcal{E}(x) = \arg\min_{y \in Y} \; \sum_{a} \sum_{j=1}^{\ell_a(y)} c_a(j, x_a).
-\]</span></p>
-<p>The inner set <span class="math inline">\(\mathcal{E}(x)\)</span> is the set of pure Nash equilibria, characterized as minimizers of the Rosenthal potential. The middle “min” is the pessimistic selection. See the manuscript for the exact model.</p>
+<p>Two agents travel from <span class="math inline">\(s\)</span> to <span class="math inline">\(t\)</span> in a symmetric atomic congestion game with arc delay <span class="math inline">\(\ell(1 + j + j^2)\)</span> for <span class="math inline">\(j\)</span> agents on the arc. The leader interdicts at most one arc, which adds a penalty to every agent using it. The agents settle on a global minimizer of Rosenthal’s potential, which is a pure Nash equilibrium, and when several minimizers are tied the leader counts the one with the lowest social cost (the pessimistic convention). With no interdiction the social cost is 33. Interdicting the crossing leaves two tied minimizers with social costs 60 and 84, so its value is 60. Interdicting a detour arc gives a unique equilibrium with both agents on the crossing and value 70.</p>
+<p>In the uncertain version there are 10 equally likely scenarios (7 with the full penalty, 1 slightly lower, 2 with no penalty), and the agents observe the scenario before routing. The leader maximizes the worst expected social cost over a Wasserstein ball around this empirical distribution, with the <span class="math inline">\(L_1\)</span> distance between penalty vectors and radius <span class="math inline">\(\rho\)</span> times the average distance between scenarios. At <span class="math inline">\(\rho = 0\)</span> the detour arc is better (60.5 against 54.4). At <span class="math inline">\(\rho = 0.10\)</span> the crossing is better (53.4 against 52.2).</p>
 </div>
 </div>
 </div>
 </div>
 </section>
 <section id="microgrid" class="level2">
-<h2 class="anchored" data-anchor-id="microgrid">Risk-averse scheduling for a data-center microgrid</h2>
+<h2 class="anchored" data-anchor-id="microgrid">Risk-averse scheduling for data-center microgrids</h2>
 <div class="project">
 <div class="project-meta">
-<p>With Virginia Tech Electrical &amp; Computer Engineering. Ongoing.</p>
+<p>Advised by Dr.&nbsp;Manish Bansal (Virginia Tech ISE), in collaboration with Virginia Tech Electrical &amp; Computer Engineering. In progress.</p>
 </div>
 <div class="one-liner">
-<p>A data center’s power demand and its renewable supply are both uncertain. How do you schedule generators so that the worst days don’t cause blackouts, without overspending on the average day?</p>
+<p>A data center running on its own small power grid has to decide which generators to switch on before it knows how much electricity its computing load will need. Planning for the average day can leave a few bad days where a lot of demand goes unserved. This project looks for schedules that cost a little more on average but keep those worst days under control.</p>
 </div>
+<p><strong>What I did so far:</strong></p>
 <ul>
-<li>Reformulated microgrid unit commitment and economic dispatch as a <strong>two-stage risk-averse stochastic MILP</strong>, using <strong>CVaR</strong> to control Expected Energy Not Served in the tail scenarios.</li>
-<li>Designed and implemented <strong>Benders decomposition</strong> for it in Python/Gurobi; currently scaling to full data-center instances.</li>
-<li>Related: a deterministic MILP for operating a <strong>water distribution system</strong> (tank net-contribution model), built as the base for a distributionally robust extension.</li>
+<li>Studied two-stage risk-averse stochastic programming and wrote out the full mean-CVaR model, where one parameter trades average cost against the cost of the worst few scenarios.</li>
+<li>Wrote a Benders-type (L-shaped) decomposition for this model with continuous second-stage decisions, including how the cuts are built from the subproblem duals.</li>
+<li>Implemented it in Python with Gurobi, alongside a direct solver for the full model so that the two can be checked against each other.</li>
+<li>Tested it on the textbook farmer’s problem and on small synthetic server-location instances (3 servers, 10 clients, 15 scenarios). The decomposition and the direct solve give the same answer.</li>
 </ul>
+<p><strong>Where it stands:</strong> the algorithm and code are working on small test problems. The microgrid formulation itself (unit commitment and dispatch) is the next step, and nothing has been run on microgrid or data-center data yet.</p>
 </div>
 </section>
 <section id="supply-chain" class="level2">
-<h2 class="anchored" data-anchor-id="supply-chain">Pricing a product on the verge of withdrawal</h2>
+<h2 class="anchored" data-anchor-id="supply-chain">Clearance inventory when one retailer faces demand disruption</h2>
 <div class="project">
 <div class="project-meta">
-<p>With Anand Jacob Abraham (IIT Kharagpur). Submitted to <em>Production Planning &amp; Control</em>, November 2026.</p>
+<p>Joint work with Anand Abraham, Indian Institute of Technology Kharagpur. Working paper, revised December 2026. Being prepared for journal submission.</p>
 </div>
 <div class="one-liner">
-<p>A manufacturer sells an end-of-life product through two competing retailers, and one of them may lose demand without warning. What wholesale price should the manufacturer commit to, and when does a retailer walk away?</p>
+<p>A product is about to be discontinued. Two competing retailers buy all their stock up front, sell part of it in the main season and carry the rest into a final clearance season, with no chance to reorder. One of them may see its clearance demand weaken, and everyone knows that risk in advance, so the question is how it changes what each retailer stocks, what the manufacturer charges, and who ends up bearing the loss.</p>
 </div>
+<p><strong>What I did:</strong></p>
 <ul>
-<li>Modeled it as a <strong>two-period Stackelberg game</strong> with asymmetric probabilistic demand disruption and a committed wholesale price.</li>
-<li>Derived <strong>closed-form subgame-perfect equilibria</strong> in an interior regime and a KKT-characterized corner regime, including the exact threshold at which the disrupted retailer exits the clearance market.</li>
-<li>Proved how the wholesale price responds in each regime, an exact profit-gap identity, and a lower bound on the manufacturer’s profit.</li>
+<li>Set up a two-period game. The manufacturer commits to one wholesale price, then the two retailers choose how much to buy and how much to carry into the clearance season. Only one retailer faces the disruption risk, and its probability and severity are known to everyone.</li>
+<li>Solved the game in closed form. When holding stock is not too costly (the unit holding cost is at most half of the gap between the highest price the market will pay and the production cost), the equilibrium is unique and has two cases: both retailers carry clearance stock, or the retailer at risk carries none. The switch happens at an explicit threshold in competition and disruption.</li>
+<li>Proved how the wholesale price responds to disruption and to competition in each case, that the manufacturer’s profit never falls below a known floor, and that after the switch the other retailer earns more than the retailer at risk by exactly the profit of serving the clearance season alone.</li>
+<li>Showed, under the same condition, that the manufacturer bears the largest loss in absolute terms, and gave exact conditions for when the unaffected retailer stocks more and earns more.</li>
+<li>Worked out when the manufacturer prefers to drop the clearance season altogether, and ran numerical experiments to size the effects.</li>
+</ul>
+<p><strong>Main findings:</strong></p>
+<ul>
+<li>The risk shows up in stock, and hardly at all in main-season prices. Both retailers sell the same amount at the same price in the main season. What changes is how much each one carries into clearance. A rival’s main-season prices therefore say little about how exposed it is. Its order sizes say more.</li>
+<li>A retailer that is exposed should carry less into clearance, and past a certain point it should carry nothing. At that point this is its most profitable choice. The tougher the competition, the sooner that point comes.</li>
+<li>The other retailer should not count on winning. It picks up only part of the stock its rival gives up, and the manufacturer charges a little more under disruption. It comes out ahead only when holding stock is cheap and the two retailers’ products are close substitutes.</li>
+<li>The manufacturer should not cut its price because one retailer is at risk. Its best price rises slightly as the risk grows and stops moving once that retailer has left the clearance season. From then on the price is lower when the two retailers compete more strongly.</li>
+<li>The manufacturer is never hit directly, yet when holding stock is not too costly it loses more money than either retailer. In our base example it loses 16% of its profit, the retailer at risk loses 39% of its own, and the other retailer’s gain makes up less than half of what that retailer loses. The manufacturer’s loss has a ceiling, and that ceiling is the most it should spend on protecting the retailer at risk.</li>
 </ul>
 </div>
 </section>
 <section id="tides" class="level2">
-<h2 class="anchored" data-anchor-id="tides">Making a tidal simulation actually run</h2>
+<h2 class="anchored" data-anchor-id="tides">The tidal simulation that finally ran</h2>
 <div class="project">
 <div class="project-meta">
-<p>Master’s thesis at NIT Calicut with Satyananda Panda, revisited in 2026. Manuscript in preparation.</p>
+<p>With Dr.&nbsp;Satyananda Panda, Department of Mathematics, NIT Calicut (my thesis advisor). Manuscript in preparation.</p>
 </div>
 <div class="one-liner">
-<p>My thesis modeled tides in the Gulf of Khambhat with shallow-water equations, but the solver couldn’t simulate more than a short window. Two years later I found out why and fixed it.</p>
+<p>The Gulf of Khambhat in Gujarat has some of the biggest tides on earth, because the bay narrows like a funnel and squeezes the incoming tide higher as it travels. For my master’s thesis we wrote down the equations for how water level and speed change along the bay, but the program solving them always broke down partway in. The tide there steepens into a moving wall of water, and the original method choked exactly where the physics got interesting.</p>
 </div>
+<p><strong>What I did:</strong></p>
 <ul>
-<li>The original implicit finite-volume/WENO solver (MATLAB) ran Newton solves with an <span class="math inline">\(O(N^2)\)</span> dense finite-difference Jacobian at every step, at time steps far below the CFL limit.</li>
-<li>I redesigned it as an explicit <strong>WENO5 + SSP-RK3</strong> scheme with linear cost per step, in Python. Multi-cycle simulations went from intractable to seconds.</li>
+<li>Built the model during my MSc at NIT Calicut with Dr.&nbsp;Satyananda Panda: shallow-water equations on a narrowing channel, solved in MATLAB with an implicit finite-volume scheme and then a fifth-order WENO scheme. It ran for short windows, stalled on anything longer, and we had to shelve it.</li>
+<li>Came back to it in 2026 and found the bottleneck was the method, not the language. The implicit solver was being run at time steps thousands of times smaller than it needed, so it paid for an expensive nonlinear solve at every step while getting nothing in return. On top of that, MATLAB’s fsolve was rebuilding a dense Jacobian each step, <span class="math inline">\(O(N^2)\)</span> work for a matrix that is actually banded.</li>
+<li>Rebuilt the solver as an explicit scheme: fifth-order WENO reconstruction with SSP-RK3 time stepping and a step size set by the CFL condition, written in Python/NumPy.</li>
+<li>Tested it on a standard shock problem (the inviscid Burgers equation) before trusting it on the gulf: the shock lands within one grid cell of the exact position, with no spurious oscillations.</li>
+<li>Full simulations now finish. Three complete tidal cycles, about 37 hours of simulated time on a 600-cell grid, take roughly 11 seconds on a laptop.</li>
 </ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="files/fig_spinup.png" class="img-fluid figure-img" alt="Two plots of water elevation and velocity along the gulf at hours 1 to 6. Each hour the front has moved further up the gulf and its leading edge is steeper."></p>
+<figcaption>The first six hours: the tide enters the gulf and its front steepens as the channel narrows. This steep face is what the original solver could not handle.</figcaption>
+</figure>
+</div>
+<p><strong>What the simulation shows:</strong> the tide changes shape as it moves up the gulf. It rises faster than it falls, and around 200 km from the mouth the rising edge steepens into a tidal bore, a moving step in the water surface. The Gulf of Khambhat is known for its bores, so the sharp jump that kept crashing the original solver turned out to be real physics and not a numerical fault. The model also shows how strongly bottom friction controls whether the tide keeps growing toward the head of the gulf, which is what we calibrate next.</p>
 </div>
 </section>
 <section id="talks" class="level2">
@@ -298,8 +313,8 @@ window.Quarto = {
 <section id="manuscripts" class="level2">
 <h2 class="anchored" data-anchor-id="manuscripts">Manuscripts</h2>
 <ol type="1">
-<li><strong>A. M. Sunil</strong> and M. Bansal. “Pessimistic Interdiction of Selfish Routing with Congestion and Uncertainty for AI/SI Agents.” <em>In preparation</em>, 2026.</li>
-<li><strong>A. M. Sunil</strong> and A. J. Abraham. “Inventory and Wholesale Pricing for Products on the Verge of Withdrawal: Retail Competition under Asymmetric Demand Disruption.” <em>Under review at Production Planning &amp; Control</em>, 2026.</li>
+<li><strong>A. M. Sunil</strong> and M. Bansal. “Pessimistic Interdiction of Selfish Routing with Congestion and Uncertainty.” <em>In preparation</em>, 2026.</li>
+<li><strong>A. M. Sunil</strong> and A. Abraham. “Inventory Management and Pricing for Products on the Verge of Withdrawal: Retail Competition under Asymmetric Demand Disruption.” <em>Working paper</em>, 2026.</li>
 <li><strong>A. M. Sunil</strong> and S. Panda. “Numerical Simulation of Tidal Dynamics in the Gulf of Khambhat.” <em>In preparation</em>, 2026.</li>
 </ol>
 
